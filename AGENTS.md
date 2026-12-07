@@ -27,6 +27,7 @@ This file provides repository-level guidance to Codex when working on the IDEA L
 
 ## Page and Language Conventions
 
+- Use KoPubWorld Dotum Medium for all Korean website text, including new pages and demos. Load the shared typography via `css/style.css` (or just `css/lab-fonts.css` on standalone pages) and inherit `var(--lab-sans)`. If a component needs a different Latin font, put `"KoPubWorld Dotum"` first in its text font stack; its Unicode range preserves the Latin face. Leave icon fonts unchanged.
 - Page structure is: shared CSS links and a page-specific `<style>` block in `<head>`, injected navbar placeholder, main page section, literal footer, then the standard script includes.
 - `join-us.html` and every `news/*.html` detail page are written in Korean.
 - Top-level pages such as `index.html`, `news.html`, `projects.html`, `research.html`, `team-*.html`, `publications.html`, and `conferences.html` are written in English unless existing content or the user explicitly requires otherwise.

@@ -1,0 +1,13 @@
+/* Only Korean glyphs use the lab's local face; Latin keeps its own family. */
+@font-face {
+  font-family: "KoPubWorld Dotum";
+  src: url("../fonts/kopub/KoPubWorld-Dotum-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+FFA0-FFDC;
+}
+
+:root {
+  --lab-sans: "KoPubWorld Dotum", "DM Sans", sans-serif;
+}
