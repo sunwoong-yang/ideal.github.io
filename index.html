@@ -607,7 +607,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    overflow-x: clip;
+    --feed-offset: min(20px, 3vw);
   }
 
   .news-header {
@@ -615,6 +615,7 @@
     align-items: center;
     gap: 1.5rem;
     border-bottom: 1px solid #dce4ec;
+    margin-bottom: 1.35rem;
   }
 
   .page .news-header .heading {
@@ -676,12 +677,12 @@
   #page-4 [role="tabpanel"][inert] {
     visibility: hidden;
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(var(--feed-offset));
     transition: opacity .13s ease-out, transform .18s ease-out, visibility 0s .18s;
   }
 
   #page-4 #advisor-feed[inert] {
-    transform: translateX(-20px);
+    transform: translateX(calc(-1 * var(--feed-offset)));
   }
 
   .news-view-all {
@@ -708,53 +709,38 @@
 
   .news-item {
     display: flex;
-    gap: 1.3rem;
+    gap: 1rem;
     align-items: center;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid #e7ecf1;
+    padding: 1.35rem 1.75rem;
+    border-radius: 18px;
+    border: 1px solid rgba(14, 74, 132, 0.12);
+    background: #fff;
+    margin-bottom: 1rem;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     text-decoration: none;
     color: inherit;
   }
 
-  .news-item::after {
-    content: '→';
-    margin: 0 .6rem 0 auto;
-    color: #8595a6;
-    font-size: 1.25rem;
-    transition: color .2s, transform .2s;
-  }
-
-  .news-item:is(:hover, :focus-visible) {
+  .news-item:hover,
+  .news-item:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 55px rgba(15, 23, 42, 0.12);
+    background-color: rgba(5, 10, 30, 0.03);
     text-decoration: none;
   }
 
-  .news-item:is(:hover, :focus-visible) h4,
-  .news-item:is(:hover, :focus-visible)::after {
-    color: #0e4a84;
-  }
-
-  .news-item:is(:hover, :focus-visible)::after {
-    transform: translateX(4px);
-  }
-
-  .news-item:focus-visible {
-    outline: 2px solid #0e4a84;
-    outline-offset: -2px;
-  }
-
   .news-item img {
-    width: 116px;
-    height: 82px;
-    border-radius: 8px;
+    width: 90px;
+    height: 90px;
+    border-radius: 10px;
     object-fit: cover;
     flex-shrink: 0;
   }
 
   .news-item h4 {
-    margin: .2rem 0 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-    transition: color .2s;
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
     word-break: keep-all;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -763,14 +749,16 @@
   .news-item .date {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #69788a;
+    color: #888;
   }
 
   @media (prefers-reduced-motion: reduce) {
     #page-4 [role="tabpanel"], #page-4 [role="tabpanel"][inert],
-    .news-tabs::after, .news-tabs button, .news-item::after, .news-item h4 {
+    .news-tabs::after, .news-tabs button, .news-item {
       transition: none;
     }
+
+    .news-item:hover, .news-item:focus { transform: none; }
   }
 
   /* About 섹션 제목 */
@@ -965,6 +953,7 @@
     .news-header {
       flex-wrap: wrap;
       gap: .25rem;
+      margin-bottom: 1rem;
     }
 
     .news-tabs {
@@ -981,10 +970,8 @@
       flex-direction: row;
       align-items: center;
       gap: 0.85rem;
-      padding: 1rem 0;
+      padding: 1rem 1.35rem;
     }
-
-    .news-item::after { display: none; }
 
     .news-item img {
       width: 64px;
