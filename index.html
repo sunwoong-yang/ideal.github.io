@@ -603,6 +603,68 @@
     color: #444;
   }
 
+  .news-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .page .news-header .heading {
+    margin-bottom: 0 !important;
+  }
+
+  .news-header .heading::after {
+    display: none;
+  }
+
+  .news-tabs {
+    display: flex;
+    padding: 4px;
+    border-radius: 14px;
+    background: #edf2f7;
+  }
+
+  .news-tabs button {
+    border: 0;
+    border-radius: 10px;
+    padding: 0 1rem;
+    min-height: 40px;
+    color: #475569;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color .15s, background-color .15s;
+  }
+
+  .news-tabs [aria-selected="true"] {
+    color: #fff;
+    background: #0e4a84;
+  }
+
+  .news-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-left: auto;
+    min-height: 44px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #0e4a84;
+    white-space: nowrap;
+  }
+
+  .news-view-all span { font-size: 1.25rem; }
+  .news-view-all:hover { text-decoration: underline; }
+
+  .news-header :focus-visible {
+    outline: 2px solid #0e4a84;
+    outline-offset: 3px;
+  }
+
+  .news-tabs button:focus:not(:focus-visible) { outline: none; }
+
   .news-item {
     display: flex;
     gap: 1rem;
@@ -637,6 +699,9 @@
   .news-item h4 {
     margin-bottom: 0.25rem;
     font-size: 1.05rem;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   .news-item .date {
@@ -832,6 +897,23 @@
   @media (max-width: 768px) {
     body {
       font-size: 14px;
+    }
+
+    .news-header {
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .news-tabs {
+      order: 1;
+      width: 100%;
+    }
+
+    .news-tabs button {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 .5rem;
     }
 
     /* 모바일에서도 News 카드 컴팩트하게 가로 정렬 */
@@ -1235,33 +1317,61 @@
 					</div>
 
 					<div id="page-4" class="page four">
-						<h2 class="heading">News</h2>
-	<a class="news-item ftco-animate" href="news/261218_news-kitech-ai-cfd.html">
-		<img src="news/images/261218_kitech_ai_cfd.jpg" alt="한국생산기술연구원 AI-CFD 연구 협의체 발표 현장">
-		<div>
-			<span class="date">2026년 12월 18일</span>
-			<h4>한국생산기술연구원 AI-CFD 연구 협의체 발표</h4>
-		</div>
-	</a>
-	<a class="news-item ftco-animate" href="news/261217_news-graduate-research-equipment.html">
-		<img src="news/images/261217_shin_research_tablet.jpg" alt="신동우 학생에게 제공한 연구용 태블릿">
-		<div>
-			<span class="date">2026년 12월 17일</span>
-			<h4>대학원 신입생 연구 장비 지원</h4>
-		</div>
-	</a>
-	<a class="news-item ftco-animate" href="news/261210_news-incheon-open-innovation.html">
-		<img src="news/images/261210_incheon_open_innovation.jpg" alt="인천 AI 자율제조 오픈이노베이션 초청강연 현장">
-		<div>
-			<span class="date">2026년 12월 10일</span>
-			<h4>인천 AI 자율제조 오픈이노베이션 초청강연</h4>
-		</div>
-	</a>
-	<div class="mt-3 text-center">
-		<a href="news.html" class="btn btn-primary btn-sm">Advisor News</a>
-		<a href="news-activities.html" class="btn btn-primary btn-sm">Researchers News</a>
-	</div>
-		</div>
+						<div class="news-header">
+							<h2 class="heading" id="home-news-heading">News</h2>
+							<div class="news-tabs" role="tablist" aria-labelledby="home-news-heading">
+								<button type="button" role="tab" id="advisor-tab" aria-controls="advisor-feed" aria-selected="true" data-url="news.html">Advisor</button>
+								<button type="button" role="tab" id="researchers-tab" aria-controls="researchers-feed" aria-selected="false" data-url="news-activities.html" tabindex="-1">Researchers</button>
+							</div>
+							<a class="news-view-all" href="news.html" aria-label="View all Advisor news">View all <span aria-hidden="true">→</span></a>
+						</div>
+						<div id="advisor-feed" role="tabpanel" aria-labelledby="advisor-tab">
+							<a class="news-item" href="news/261218_news-kitech-ai-cfd.html">
+								<img loading="lazy" src="news/images/261218_kitech_ai_cfd.jpg" alt="한국생산기술연구원 AI-CFD 연구 협의체 발표 현장">
+								<div>
+									<span class="date">2026년 12월 18일</span>
+									<h4>한국생산기술연구원 <span class="text-nowrap">AI-CFD</span> 연구 협의체 발표</h4>
+								</div>
+							</a>
+							<a class="news-item" href="news/261210_news-incheon-open-innovation.html">
+								<img loading="lazy" src="news/images/261210_incheon_open_innovation.jpg" alt="인천 AI 자율제조 오픈이노베이션 초청강연 현장">
+								<div>
+									<span class="date">2026년 12월 10일</span>
+									<h4>인천 AI 자율제조 오픈이노베이션 초청강연</h4>
+								</div>
+							</a>
+							<a class="news-item" href="news/261122_news-smart-soft-invited-talk.html">
+								<img loading="lazy" src="news/images/smart-soft-2026-invited-talk.jpg" alt="Smart &amp; Soft 2026 공력 설계 AI 초청강연 현장">
+								<div>
+									<span class="date">2026년 11월 22일</span>
+									<h4>Smart &amp; Soft 2026 초청강연: 공력 설계를 위한 AI</h4>
+								</div>
+							</a>
+						</div>
+						<div id="researchers-feed" role="tabpanel" aria-labelledby="researchers-tab" hidden>
+							<a class="news-item" href="news/261217_news-graduate-research-equipment.html">
+								<img loading="lazy" src="news/images/261217_shin_research_tablet.jpg" alt="신동우 학생에게 제공한 연구용 태블릿">
+								<div>
+									<span class="date">2026년 12월 17일</span>
+									<h4>대학원 신입생 연구 장비 지원</h4>
+								</div>
+							</a>
+							<a class="news-item" href="news/261115_news-ksme-annual-conference.html">
+								<img loading="lazy" src="news/images/261115_ksme_01.jpg" alt="대한기계학회 2026년 학술대회 IDEA LAB 단체 사진">
+								<div>
+									<span class="date">2026년 11월 15일</span>
+									<h4>IDEA LAB 전원, 대한기계학회 2026년 학술대회 참가</h4>
+								</div>
+							</a>
+							<a class="news-item" href="news/260908_news-ksme-student-presentations.html">
+								<img loading="lazy" src="news/images/260908_ksme-annual-meeting.jpg" alt="대한기계학회 2026년 학술대회 포스터">
+								<div>
+									<span class="date">2026년 9월 8일</span>
+									<h4>학부연구생 5명, 대한기계학회 2026년 학술대회 초록 제출</h4>
+								</div>
+							</a>
+						</div>
+					</div>
 
 				</div>
 			</div>
@@ -1316,6 +1426,44 @@
 
 
 	<script src="js/main.js"></script>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.news-tabs [role="tab"]'));
+      const viewAll = document.querySelector('.news-view-all');
+
+      function selectTab(selected) {
+        tabs.forEach(tab => {
+          const active = tab === selected;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+        });
+        viewAll.href = selected.dataset.url;
+        viewAll.setAttribute('aria-label', 'View all ' + selected.textContent + ' news');
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') selectTab(tab);
+        });
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', event => {
+          let next;
+          switch (event.key) {
+            case 'ArrowRight': next = (index + 1) % tabs.length; break;
+            case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            default: return;
+          }
+          event.preventDefault();
+          selectTab(tabs[next]);
+          tabs[next].focus();
+        });
+      });
+    })();
+  </script>
 
   <!-- Announcement Popup -->
   <div id="idea-popup-overlay" role="dialog" aria-modal="true" aria-label="연구과제 수주 안내" hidden>
