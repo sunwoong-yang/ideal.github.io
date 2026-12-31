@@ -4,6 +4,7 @@
 <head>
   <title>IDEA LAB | Research</title>
   <meta charset="utf-8">
+  <meta name="description" content="Explore IDEA LAB’s research in AI for engineering design, physical simulation, manufacturing, domain-specific language models, and autonomous machines.">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="icon" type="image/png" href="images/HYU_logo_singlecolor_png.png">
 
@@ -22,1000 +23,407 @@
 
   <style>
     body.research-body {
-      font-family: var(--lab-sans);
-      font-optical-sizing: auto;
-      font-size: 15px;
-      line-height: 1.7;
-      color: #333;
-      background: #f8f9fa;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
+      --ink: #102338;
+      --rule: #dce4eb;
+      color: var(--ink);
+      font: 16px/1.65 var(--lab-sans);
     }
 
-    #research-section {
-      padding-top: 5rem;
-      padding-bottom: 4rem;
-      background: transparent;
-    }
+    .research-page { padding-top: 58px; }
+    .research-page :is(h1, h2, h3, p, figure) { margin: 0; }
+    .research-page :is(h1, h2, h3) { font-family: inherit; color: inherit; text-wrap: balance; }
+    .research-page a:focus-visible { outline: 3px solid #25a4e3 !important; outline-offset: 3px; }
 
     .research-hero {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .see-how-label {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.2rem;
-      margin-bottom: 0.15rem;
-      user-select: none;
-    }
-
-    .see-how-text {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(14, 74, 132, 0.6);
-    }
-
-    .see-how-arrow {
-      display: block;
-      color: rgba(14, 74, 132, 0.45);
-      animation: bounce-down 1.4s ease-in-out infinite;
-    }
-
-    @keyframes bounce-down {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
-    }
-
-    .demo-launcher {
-      margin-top: 1.5rem;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
       position: relative;
-    }
-
-    .demo-trigger {
-      z-index: 2;
-    }
-
-    .demo-options {
-      display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-      align-items: stretch;
-      gap: 0.7rem;
-      width: min(94vw, 1100px);
-      padding: 0.7rem 0.8rem;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(14, 74, 132, 0.14);
-      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
-      backdrop-filter: blur(14px);
-    }
-
-    .demo-option {
-      grid-column: span 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-width: 0;
-      padding: 0.78rem 0.65rem;
-      border-radius: 999px;
-      text-decoration: none !important;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: #123a67;
-      background: linear-gradient(135deg, #f7fbff, #e7f1fb);
-      border: 1px solid rgba(14, 74, 132, 0.16);
-      box-shadow: 0 10px 18px rgba(14, 74, 132, 0.09);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
-      position: relative;
-    }
-
-    @keyframes cursor-approach {
-      0%   { transform: translate(14px, 14px); opacity: 0; }
-      1%   { transform: translate(14px, 14px); opacity: 1; }
-      7%   { transform: translate(0, 0);        opacity: 1; }
-      9%   { transform: translate(0, 0);        opacity: 1; }
-      10.5% { transform: translate(0, 0);       opacity: 0; }
-      11%  { transform: translate(14px, 14px); opacity: 0; }
-      100% { transform: translate(14px, 14px); opacity: 0; }
-    }
-
-    .demo-option::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      right: -10px;
-      width: 18px;
-      height: 22px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cpath d='M2 1 L2 17 L6 13 L9 20 L11 19 L8 12 L14 12 Z' fill='white' stroke='black' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-size: contain;
-      background-repeat: no-repeat;
-      pointer-events: none;
-      animation: cursor-approach 11.772s ease-out infinite backwards;
-    }
-
-    .demo-option:nth-child(2)::after {
-      animation-delay: 1.308s;
-      animation-fill-mode: backwards;
-    }
-
-    .demo-option:nth-child(3)::after {
-      animation-delay: 2.616s;
-      animation-fill-mode: backwards;
-    }
-
-    .demo-option:nth-child(4)::after {
-      animation-delay: 3.924s;
-      animation-fill-mode: backwards;
-    }
-
-    .demo-option:first-child {
-      grid-column: 2 / span 2;
-      color: #0f4f6c;
-      background: linear-gradient(135deg, #f1fbff, #dff4fb);
-      border-color: rgba(23, 119, 156, 0.2);
-      box-shadow: 0 10px 18px rgba(23, 119, 156, 0.12);
-    }
-
-    .demo-option:nth-child(2) {
-      grid-column: 4 / span 2;
-      color: #5f3146;
-      background: linear-gradient(135deg, #fff4f7, #fde7ef);
-      border-color: rgba(173, 78, 121, 0.2);
-      box-shadow: 0 10px 18px rgba(173, 78, 121, 0.12);
-    }
-
-    .demo-option:nth-child(3) {
-      grid-column: 6 / span 2;
-      color: #1f4d2e;
-      background: linear-gradient(135deg, #f0fdf4, #d1fae5);
-      border-color: rgba(22, 101, 52, 0.2);
-      box-shadow: 0 10px 18px rgba(22, 101, 52, 0.12);
-    }
-
-    .demo-option:nth-child(4) {
-      grid-column: 8 / span 2;
-      color: #43306b;
-      background: linear-gradient(135deg, #f7f3ff, #ebe2ff);
-      border-color: rgba(102, 72, 164, 0.2);
-      box-shadow: 0 10px 18px rgba(102, 72, 164, 0.12);
-    }
-
-    .demo-option:hover,
-    .demo-option:focus {
+      isolation: isolate;
       color: #fff;
-      transform: translateY(-2px);
-    }
-
-    .demo-option:first-child:hover,
-    .demo-option:first-child:focus {
-      background: linear-gradient(135deg, #17779c, #3aaecf);
-      box-shadow: 0 16px 28px rgba(23, 119, 156, 0.24);
-    }
-
-    .demo-option:nth-child(2):hover,
-    .demo-option:nth-child(2):focus {
-      background: linear-gradient(135deg, #ad4e79, #d9779d);
-      box-shadow: 0 16px 28px rgba(173, 78, 121, 0.24);
-    }
-
-    .demo-option:nth-child(3):hover,
-    .demo-option:nth-child(3):focus {
-      background: linear-gradient(135deg, #166534, #22c55e);
-      box-shadow: 0 16px 28px rgba(22, 101, 52, 0.24);
-    }
-
-    .demo-option:nth-child(4):hover,
-    .demo-option:nth-child(4):focus {
-      background: linear-gradient(135deg, #6648a4, #8b6fd1);
-      box-shadow: 0 16px 28px rgba(102, 72, 164, 0.24);
-    }
-
-    .demo-option:nth-child(5) {
-      grid-column: 1 / span 2;
-      color: #805018;
-      background: linear-gradient(135deg, #fffaf0, #fce8c5);
-      border-color: rgba(163, 104, 30, 0.2);
-    }
-
-    .demo-option:nth-child(6) {
-      color: #245b61;
-      background: linear-gradient(135deg, #effbfa, #ccece8);
-      border-color: rgba(33, 122, 119, 0.2);
-    }
-
-    .demo-option:nth-child(7) {
-      color: #394e73;
-      background: linear-gradient(135deg, #f2f5fc, #dae3f4);
-      border-color: rgba(64, 89, 142, 0.2);
-    }
-
-    .demo-option:nth-child(8) {
-      color: #8a4032;
-      background: linear-gradient(135deg, #fff5f0, #ffddd0);
-      border-color: rgba(181, 86, 59, 0.2);
-    }
-
-    .demo-option:nth-child(9) {
-      color: #76520d;
-      background: linear-gradient(135deg, #fffbed, #f7e8ae);
-      border-color: rgba(163, 123, 25, 0.2);
-    }
-
-    .demo-option:nth-child(9):hover,
-    .demo-option:nth-child(9):focus {
-      color: #fff;
-      background: linear-gradient(135deg, #927018, #b79232);
-      box-shadow: 0 16px 28px rgba(163, 123, 25, 0.24);
-    }
-
-    .demo-option:nth-child(5):hover,
-    .demo-option:nth-child(5):focus {
-      color: #fff;
-      background: linear-gradient(135deg, #a3681e, #d6a14b);
-      box-shadow: 0 16px 28px rgba(163, 104, 30, 0.24);
-    }
-
-    .demo-option:nth-child(6):hover,
-    .demo-option:nth-child(6):focus {
-      color: #fff;
-      background: linear-gradient(135deg, #217a77, #48aaa3);
-      box-shadow: 0 16px 28px rgba(33, 122, 119, 0.24);
-    }
-
-    .demo-option:nth-child(7):hover,
-    .demo-option:nth-child(7):focus {
-      color: #fff;
-      background: linear-gradient(135deg, #40598e, #718cbd);
-      box-shadow: 0 16px 28px rgba(64, 89, 142, 0.24);
-    }
-
-    .demo-option:nth-child(8):hover,
-    .demo-option:nth-child(8):focus {
-      color: #fff;
-      background: linear-gradient(135deg, #b5563b, #df8b68);
-      box-shadow: 0 16px 28px rgba(181, 86, 59, 0.24);
-    }
-
-    .demo-option:nth-child(5)::after { animation-delay: 5.232s; }
-    .demo-option:nth-child(6)::after { animation-delay: 6.54s; }
-    .demo-option:nth-child(7)::after { animation-delay: 7.848s; }
-    .demo-option:nth-child(8)::after { animation-delay: 9.156s; }
-    .demo-option:nth-child(9)::after { animation-delay: 10.464s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .demo-option::after { animation: none; display: none; }
-    }
-
-    .demo-option-label {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.15;
-      white-space: normal;
       text-align: center;
-      gap: 0.14rem;
+      padding: clamp(44px, 4.2vw, 66px) 0;
+      background: linear-gradient(115deg, #071e37, #10395f 64%, #0b435b);
     }
 
-    .demo-option-label strong {
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .demo-option-label span {
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .demo-option-label .demo-option-line {
-      display: block;
-    }
-
-
-    .research-hero h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #000;
-    }
-
-    .hero-statement {
-      font-size: 1.2rem !important;
-      line-height: 1.8;
-      display: block;
-    }
-
-    .mobile-stack-title .stack-segment {
-      display: inline;
-    }
-
-    @media (max-width: 576px) {
-      .mobile-stack-title .stack-segment {
-        display: block;
-      }
-
-      .mobile-stack-title .stack-segment + .stack-segment {
-        margin-top: 0.15rem;
-      }
-    }
-
-    .research-hero .subheading {
-      color: #0E4A84;
-    }
-
-    .research-hero p,
-    .specialization p,
-    .specialization strong {
-      color: #333;
-    }
-
-    .research-hero p {
-      font-size: 1rem;
-      max-width: 920px;
-      margin: 0.75rem auto 0;
-    }
-
-    .research-visual {
-      border-radius: 18px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
-      margin-bottom: 2rem;
-      background: #fff;
-      padding: 1.25rem;
-      border: 1px solid rgba(14, 74, 132, 0.12);
-    }
-
-    .research-visual img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-    }
-
-    .key-components {
-      margin: 3rem auto;
-      max-width: 1100px;
-    }
-
-    .section-title-block {
-      --section-title-color: #111;
-      --section-title-sub: rgba(0, 0, 0, 0.75);
-      --section-title-underline: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45));
-      width: min(520px, 100%);
-      margin: 0 auto 1.4rem;
-      text-align: center;
-      color: var(--section-title-color);
-    }
-
-    .section-title-main {
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--section-title-color);
-      display: inline-block;
-      padding-bottom: 0.35rem;
-      position: relative;
-    }
-
-    .section-title-main::after {
+    .research-hero::before {
       content: "";
-      display: block;
-      width: 140px;
-      max-width: 70%;
-      height: 4px;
-      margin: 0.25rem auto 0;
-      border-radius: 999px;
-      background: var(--section-title-underline);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(#a3dafa55 1px, transparent 1.2px) center / 19px 19px;
+      mask-image: linear-gradient(90deg, #000, transparent 35%, transparent 65%, #000);
     }
 
-    .section-title-sub {
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
-      text-transform: none;
-      color: var(--section-title-sub);
-      display: block;
-      margin-top: 0.35rem;
-    }
-
-    .section-title-block--midnight {
-      --section-title-color: #111;
-      --section-title-sub: rgba(17, 17, 17, 0.7);
-      --section-title-underline: linear-gradient(90deg, rgba(0, 0, 0, 0.8), rgba(70, 74, 82, 0.4));
-    }
-
-    .section-title-block--blue {
-      --section-title-color: #0E4A84;
-      --section-title-sub: rgba(14, 74, 132, 0.8);
-      --section-title-underline: linear-gradient(90deg, rgba(14, 74, 132, 0.95), rgba(30, 121, 196, 0.5));
-    }
-
-    .section-title-block--crimson {
-      --section-title-color: #B22222;
-      --section-title-sub: rgba(178, 34, 34, 0.8);
-      --section-title-underline: linear-gradient(90deg, rgba(178, 34, 34, 0.95), rgba(234, 95, 88, 0.5));
-    }
-
-    .specialization h3 {
-      text-align: center;
-      font-size: 1.5rem;
+    .research-hero .eyebrow {
+      font-size: .76rem;
       font-weight: 700;
-      color: #111 !important;
-      margin-bottom: 1.5rem;
+      letter-spacing: .22em;
+      color: #90e3e7;
+      text-transform: uppercase;
     }
 
-    .component-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
+    .research-hero h1 {
+      font-size: clamp(2.25rem, 3.8vw, 3.4rem);
+      letter-spacing: -.044em;
+      line-height: 1.1;
+      font-weight: 700;
+      margin: 14px 0 18px;
     }
 
-    .component-card {
-      background: #fff;
-      border-radius: 18px;
-      border: 1px solid rgba(14, 74, 132, 0.25);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-      padding: 1.35rem;
-      height: 100%;
-      text-align: center;
+    .research-hero h1 span { white-space: nowrap; }
+    .research-hero p span { display: block; }
+    .research-hero p { font-size: 1.08rem; line-height: 1.55; color: #d1e0ef; }
+    .area-strip { border-bottom: 1px solid var(--rule); background: #f8fafc; }
+    .area-links {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
+      max-width: 1280px;
+    }
+
+    @media (min-width: 992px) {
+      /* Divide the spare space evenly after accounting for each label's width. */
+      .area-links a { position: relative; flex: 1 0 auto; white-space: nowrap; }
+      .area-links a:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: -1px;
+        width: 7px;
+        height: 7px;
+        border: solid #a2b4c6;
+        border-width: 1px 1px 0 0;
+        transform: translateY(-50%) rotate(45deg);
+      }
+    }
+
+    .area-links a {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--topic);
+      font-size: clamp(.94rem, 1.4vw, 1.1rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.35;
+      padding: 20px 0;
+      min-height: 44px;
+      transition: box-shadow .18s;
+    }
+
+    .area-links a:is(:hover, :focus-visible) {
+      box-shadow: inset 0 -2px var(--topic);
+    }
+
+    .research-areas {
+      max-width: 1320px;
+      padding-inline: min(2.5vw, 40px);
+    }
+    .area {
+      display: grid;
+      grid-template-columns: minmax(0, 52%) minmax(0, 1fr);
+      grid-template-areas: "media title" "media copy";
+      column-gap: 5%;
+      row-gap: 18px;
+      padding-block: clamp(42px, 4vw, 64px);
+      scroll-margin-top: 65px;
+    }
+
+    .area + .area { border-top: 1px solid var(--rule); }
+    .area h2 {
+      grid-area: title;
+      align-self: end;
+      font-size: clamp(1.8rem, 2.45vw, 2.28rem);
+      line-height: 1.16;
+      letter-spacing: -.04em;
+      font-weight: 700;
+    }
+
+    #creative-design, .area-links [href="#creative-design"] { --topic: #155ab1; }
+    #physical-simulation, .area-links [href="#physical-simulation"] { --topic: #00777d; }
+    #design-execution, .area-links [href="#design-execution"] { --topic: #5549a4; }
+    #smart-manufacturing, .area-links [href="#smart-manufacturing"] { --topic: #a34c23; }
+    #domain-llm, .area-links [href="#domain-llm"] { --topic: #72468e; }
+    #physical-ai, .area-links [href="#physical-ai"] { --topic: #096584; }
+    .area h2 span { color: var(--topic); }
+    .area h2 small {
+      display: inline-block;
+      font-size: .65em;
+      font-weight: 500;
+      letter-spacing: -.025em;
+      color: #516071;
+    }
+    .explain { grid-area: copy; }
+    .explain h3 { font-size: 1.13rem; line-height: 1.42; font-weight: 650; margin-bottom: 9px; letter-spacing: -.014em; }
+    .explain p { color: #4a6076; line-height: 1.68; text-wrap: pretty; }
+    .media-column { grid-area: media; align-self: center; }
+    .media-column video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      outline: 1px solid var(--rule);
+      overflow: hidden;
+      background: white;
+    }
+    .media-column video:focus-visible { outline: 3px solid var(--topic); }
+    .media-column video.portrait {
+      height: clamp(336px, 36vw, 456px);
+      object-fit: contain;
+    }
+    #smart-manufacturing video { padding-block: 10px; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .actions a {
       position: relative;
       overflow: hidden;
-      cursor: default;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: start;
+      row-gap: 6px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background-color: var(--topic);
+      background-image: linear-gradient(120deg, transparent 20%, rgb(0 15 46 / 23%));
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--topic) 21%, transparent);
+      color: white;
+      font-size: .88rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: box-shadow .2s, transform .2s;
     }
 
-    .component-card.hoverable {
-      cursor: pointer;
-    }
-
-    .component-card .hover-logo {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(255, 255, 255, 0.95);
+    .actions strong {
       display: flex;
       align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      padding: 1rem;
-      flex-direction: column;
-      gap: 0.5rem;
-      overflow: hidden;
-    }
-
-    .component-card.initial-reveal .hover-logo {
-      opacity: 1;
-      animation: initialHoverFade 2.1s ease-out forwards;
-    }
-
-    @keyframes initialHoverFade {
-      0% {
-        opacity: 1;
-      }
-
-      38% {
-        opacity: 1;
-      }
-
-      100% {
-        opacity: 0;
-      }
-    }
-
-    .component-card .hover-logo img {
-      max-width: 70%;
-      height: auto;
-      max-height: calc(100% - 40px);
-      object-fit: contain;
-      margin: auto;
-    }
-
-    .hover-logo-full img {
-      max-width: 100%;
-      max-height: calc(100% - 40px);
-    }
-
-    .component-card.hoverable:hover .hover-logo,
-    .component-card.hoverable:focus-within .hover-logo {
-      opacity: 1;
-    }
-
-    .hover-logo a {
-      display: inline-block;
-    }
-
-    .hover-hint {
-      font-size: 16px;
-      color: #1a1a1a;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      display: inline-block;
-      line-height: 1.1;
-      white-space: nowrap;
-      align-self: center;
-      margin-top: 0.2rem;
-    }
-
-    .key-components.crimson-theme .hover-logo {
-      justify-content: center;
-      align-items: center;
-      padding: 1rem;
-      gap: 0.5rem;
-    }
-
-    .key-components.crimson-theme .hover-logo img {
-      max-width: 100%;
-      order: 1;
-    }
-
-    .key-components.crimson-theme .hover-hint {
-      order: 2;
-      margin-top: 0;
-      color: #fff;
-      background: linear-gradient(135deg, #f47c6a, #d94b3f);
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
+      gap: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.8rem;
-      box-shadow: 0 10px 24px rgba(217, 75, 63, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      cursor: pointer;
+      font-size: .7rem;
+      font-weight: 750;
+      letter-spacing: .1em;
     }
 
-    @media (max-width: 768px) {
-      .component-card .hover-logo img,
-      .hover-logo-full img {
-        max-height: 85%;
+    .actions strong::before {
+      content: '';
+      border-block: 5px solid transparent;
+      border-left: 8px solid currentColor;
+    }
+    .actions svg { width: 17px; height: 17px; transition: transform .2s; }
+    .actions span { grid-column: 1 / -1; grid-row: 2; text-wrap: balance; }
+    .actions a:is(:hover, :focus-visible) {
+      box-shadow: 0 7px 16px color-mix(in srgb, var(--topic) 34%, transparent);
+    }
+
+    @keyframes demo-shine {
+      from { transform: translateX(-110%) skewX(-22deg); }
+      24%, to { transform: translateX(310%) skewX(-22deg); }
+    }
+
+    @media (max-width: 1199px) {
+      .area { column-gap: 4%; }
+      .actions a { padding-inline: 9px; }
+    }
+
+    @media (max-width: 991px) {
+      .area { grid-template-columns: minmax(0, 49%) minmax(0, 1fr); }
+      .area-links { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 18px; padding-block: 7px; }
+      .area-links a { padding-block: 8px; }
+      .actions { gap: 6px; }
+      .actions a { font-size: .78rem; padding: 9px 7px; }
+      .actions svg { width: 14px; height: 14px; }
+    }
+
+    @media (max-width: 767px) {
+      .research-page .container { padding-inline: 20px; }
+      .research-page .research-areas { padding-inline: 14px; }
+      .research-hero { padding-block: 38px; }
+      .research-hero h1 { font-size: clamp(1.65rem, 8vw, 2.6rem); }
+      .research-hero h1 span { display: block; }
+      .research-hero p { font-size: .94rem; text-wrap: balance; }
+      .area-links { grid-template-columns: 1fr 1fr; column-gap: 8px; }
+      .area-links a { font-size: clamp(.8rem, 3.8vw, 1rem); }
+      .area { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "title" "media" "copy"; gap: 18px; padding-block: 34px; }
+      .area h2 { font-size: clamp(1.55rem, 6.8vw, 2rem); }
+      .explain h3 { font-size: 1.04rem; }
+      .explain p { font-size: .95rem; }
+    }
+
+    @media (max-width: 360px) {
+      .actions a { padding-inline: 5px; font-size: .71rem; }
+      .actions span { overflow-wrap: anywhere; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .actions a::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgb(255 255 255 / 25%), transparent);
+        pointer-events: none;
+        animation: demo-shine 5s ease-in-out infinite backwards;
       }
-    }
-
-    .key-components.crimson-theme .component-card.hoverable:hover .hover-hint,
-    .key-components.crimson-theme .component-card.hoverable:focus-within .hover-hint {
-      background: linear-gradient(135deg, #ff9b8b, #ec5f51);
-      box-shadow: 0 16px 32px rgba(233, 95, 81, 0.3);
-      transform: translateY(-1px);
-    }
-
-    .component-card .component-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(14, 74, 132, 0.08);
-      color: #0E4A84;
-      font-weight: 800;
-      margin-bottom: 0.8rem;
-      font-size: 1.2rem;
-    }
-
-    .component-card h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: #0E4A84;
-    }
-
-    .component-card p {
-      font-size: 0.95rem;
-      margin-bottom: 0;
-      color: #555;
-      text-align: center;
-    }
-
-    .key-components.crimson-theme h3 {
-      color: #B22222 !important;
-    }
-
-    .key-components.crimson-theme .component-card {
-      border: 1px solid rgba(178, 34, 34, 0.16);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-    }
-
-    .key-components.crimson-theme .component-number {
-      background: rgba(178, 34, 34, 0.08);
-      color: #B22222;
-    }
-
-    .key-components.crimson-theme .component-card h4 {
-      color: #B22222;
-    }
-
-    .key-components.crimson-theme .component-card p {
-      color: #555;
-    }
-
-    .specialization {
-      margin: 3rem auto 0;
-      max-width: 1040px;
-      text-align: center;
-    }
-
-    .specialization p {
-      font-size: 1rem;
-      color: #333;
-    }
-
-    .specialization strong {
-      color: #0E4A84;
-    }
-
-    .workflow-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 2rem;
-      align-items: center;
-    }
-
-    .workflow-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 1rem;
-      border: 1px solid rgba(14, 74, 132, 0.12);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-      text-align: center;
-      width: 80%;
-    }
-
-    .workflow-card h5 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0E4A84;
-      margin-bottom: 0.35rem;
-    }
-
-    .workflow-card p {
-      margin-bottom: 0;
-      font-size: 0.9rem;
-      color: #555;
-    }
-
-    @media (max-width: 768px) {
-      .research-hero h2 {
-        font-size: 1.7rem;
-      }
-
-      .hero-statement {
-        font-size: 1rem !important;
-      }
-
-      .component-grid {
-        grid-template-columns: 1fr;
-      }
-
-      /* Footer 세로 배치 */
-      .ftco-footer .col-md-12 > div {
-        flex-direction: column !important;
-        gap: 1.5rem !important;
-      }
-
-      .footer-logo img {
-        max-height: 150px !important;
-      }
-
-      /* Footer 텍스트 줄바꿈 */
-      .footer-line-1::after {
-        content: '\A';
-        white-space: pre;
-      }
-    }
-    @media (max-width: 991.98px) {
-      .demo-launcher { display: flex; width: 100%; }
-      .demo-options {
-        width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: .5rem; padding: .55rem; border-radius: 16px;
-      }
-      .demo-options .demo-option { grid-column: auto; padding: .65rem .35rem; border-radius: 10px; }
-      .demo-option::after { display: none; }
-    }
-    @media (max-width: 575.98px) {
-      .demo-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .demo-options .demo-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .actions a:nth-child(2)::after { animation-delay: 1.25s; }
+      .actions a:nth-child(3)::after { animation-delay: 2.5s; }
+      .actions a:is(:hover, :focus-visible) { transform: translateY(-3px); }
+      .actions a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+      .actions a:active { transform: translateY(0); }
     }
   </style>
   <script src="js/analytics.js"></script>
 </head>
 
-<body class="research-body" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+<body class="research-body">
   <div data-navbar data-active="research"></div>
 
-  <section class="ftco-section bg-light" id="research-section">
-    <div class="container">
-      <div class="research-hero ftco-animate">
-        <p class="subheading text-uppercase" style="letter-spacing:0.2em; color:#111;">Research Topic</p>
-        <h2 class="mobile-stack-title">
-          <span class="stack-segment">Physics-Guided AI</span>
-          <span class="stack-segment">for Engineering</span>
-          <span class="stack-segment">Simulation &amp; Design</span>
-        </h2>
-        <p class="hero-statement">We integrate physical understanding with reliable AI workflowsto speed up simulations, </br>predict future physical behavior, and guide better design decisions.</p>
-        <div class="demo-launcher">
-          <div class="see-how-label">
-            <span class="see-how-text">See How It Works</span>
-            <svg class="see-how-arrow" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-          <div class="demo-options">
-            <a href="https://kim-sanghyuk.github.io/vehicle-collision-demo/project#demo" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 1</strong>
-                <span>
-                  <span class="demo-option-line">Vehicle</span>
-                  <span class="demo-option-line">Collision Dynamics</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://csmd2025.github.io/smr-svmoe-page/#viewer" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 2</strong>
-                <span>
-                  <span class="demo-option-line">Large-Scale</span>
-                  <span class="demo-option-line">Physics Prediction</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://hanjinseong.github.io/ipmsm-design/" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 3</strong>
-                <span>
-                  <span class="demo-option-line">Agent-based</span>
-                  <span class="demo-option-line">Motor Design</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://idealabhyu.github.io/wing_aero_foundation/" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 4</strong>
-                <span>
-                  <span class="demo-option-line">3D Wing Aerodynamic</span>
-                  <span class="demo-option-line">Foundation Model</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://tlsrkswl.github.io/Dong-u-Shin-IDEALAB/demos/rag-comparison/index.html?v=20261106-inline-logo" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 5</strong>
-                <span>
-                  <span class="demo-option-line">Knowledge Graph</span>
-                  <span class="demo-option-line">for Drone Design</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://junseokchoi-hyu.github.io/demo/" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 6</strong>
-                <span>
-                  <span class="demo-option-line">Agent-based</span>
-                  <span class="demo-option-line">Aircraft CAD Modeling</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://seunghanjung.github.io/amr-remeshing-agent-demo/" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 7</strong>
-                <span>
-                  <span class="demo-option-line">Agent-based</span>
-                  <span class="demo-option-line">CFD Remeshing</span>
-                </span>
-              </span>
-            </a>
-            <a href="https://broha-source.github.io/Orbit-data-center/?v=lab-mark-1" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 8</strong>
-                <span>
-                  <span class="demo-option-line">Generative Design</span>
-                  <span class="demo-option-line">for Space Data Center</span>
-                </span>
-              </span>
-            </a>
-            <a href="mydemo/wildfire-drone/" target="_blank" rel="noopener" class="demo-option">
-              <span class="demo-option-label">
-                <strong>Demo 9</strong>
-                <span>
-                  <span class="demo-option-line">AI Flight Control</span>
-                  <span class="demo-option-line">for Wildfire Drones</span>
-                </span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
+  <main class="research-page" id="research-section">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arrow-icon" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
 
-      <div class="section-title-block section-title-block--midnight ftco-animate">
-        <span class="section-title-main">Research Overview</span>
+    <header class="research-hero">
+      <div class="container">
+        <div class="eyebrow">Research</div>
+        <h1>From Creative Design <span>to Physical AI</span></h1>
+        <p><span>We use AI to explore new machine designs, predict performance, and optimize geometry.</span>
+          <span>In manufacturing, we study how AI can learn from the engineers who build these machines.</span>
+          <span>In the field, we study how machines use AI to sense and adapt to their surroundings.</span></p>
       </div>
+    </header>
 
-      <div class="research-visual ftco-animate">
-        <img src="images/Research%20Overview_260209.png" alt="Physics-guided AI roadmap graphic" />
+    <div class="area-strip">
+      <div class="container area-links" role="navigation" aria-label="Research areas">
+        <a href="#creative-design">Creative Design</a>
+        <a href="#physical-simulation">Physical Simulation</a>
+        <a href="#design-execution">Design Execution</a>
+        <a href="#smart-manufacturing">Smart Manufacturing</a>
+        <a href="#domain-llm">Domain-Specific LLM</a>
+        <a href="#physical-ai">Physical AI</a>
       </div>
-
-      <div class="key-components ftco-animate">
-        <div class="section-title-block section-title-block--blue ftco-animate">
-          <span class="section-title-main">Key Components</span>
-          <span class="section-title-sub">of AI-based Design</span>
-        </div>
-        <div class="component-grid">
-          <div class="component-card ftco-animate hoverable" data-image="images/1 Simulation.png" data-title="Simulation">
-            <span class="component-number">1</span>
-            <h4>Simulation</h4>
-            <p>Computer simulations provide physics-consistent data that anchor AI models to real engineering behavior.</p>
-            <div class="hover-logo">
-              <img src="images/1 Simulation.png" alt="Simulation illustration">
-            </div>
-          </div>
-          <div class="component-card ftco-animate hoverable" data-image="images/2 AI Modeling.png" data-title="AI Modeling">
-            <span class="component-number">2</span>
-            <h4>AI Modeling</h4>
-            <p>AI models learn how physical systems behave by capturing patterns and rules, not just fitting data points.</p>
-            <div class="hover-logo">
-              <img src="images/2 AI Modeling.png" alt="AI modeling illustration">
-            </div>
-          </div>
-          <div class="component-card ftco-animate hoverable" data-image="images/3 AI Prediction.png" data-title="AI Prediction">
-            <span class="component-number">3</span>
-            <h4>AI Prediction</h4>
-            <p>Trained AI models forecast how systems evolve over time, turning simulation knowledge into usable future insight.</p>
-            <div class="hover-logo">
-              <img src="images/3 AI Prediction.png" alt="AI prediction illustration">
-            </div>
-          </div>
-          <div class="component-card ftco-animate hoverable" data-image="images/4 Design Optimization.png" data-title="Design Optimization">
-            <span class="component-number">4</span>
-            <h4>Design Optimization</h4>
-            <p>AI connects prediction to decision-making by searching for better designs under physical and practical constraints.</p>
-            <div class="hover-logo hover-logo-wide">
-              <img src="images/4 Design Optimization.png" alt="Design optimization illustration">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="key-components crimson-theme ftco-animate">
-        <div class="section-title-block section-title-block--crimson ftco-animate">
-          <span class="section-title-main">Our Signature AI Techniques</span>
-          <span class="section-title-sub">for AI-based Design</span>
-        </div>
-        <div class="component-grid">
-          <div class="component-card ftco-animate hoverable" data-image="images/1 DataIndependent.png" data-title="Data-Independent AI">
-            <span class="component-number">1</span>
-            <h4>Data-Independent AI</h4>
-            <p>AI remains reliable even with <strong>limited</strong>, <strong>noisy</strong>, or <strong>inconsistent data</strong>, so its performance does not depend on a specific setup.</p>
-            <div class="hover-logo hover-logo-full">
-              <img src="images/1 DataIndependent.png" alt="Data independent AI illustration">
-              <div class="hover-hint">Click for full image</div>
-            </div>
-          </div>
-          <div class="component-card ftco-animate hoverable" data-image="images/2 LongTerm.png" data-title="Long-Term Forecasting">
-            <span class="component-number">2</span>
-            <h4>Long-Term Forecasting</h4>
-            <p>AI predicts <strong>future</strong> physical behavior over <strong>long time horizons</strong> while staying consistent with physical trends.</p>
-            <div class="hover-logo hover-logo-full">
-              <img src="images/2 LongTerm.png" alt="Long-term forecasting illustration">
-              <div class="hover-hint">Click for full image</div>
-            </div>
-          </div>
-          <div class="component-card ftco-animate hoverable" data-image="images/3 UQ.png" data-title="Uncertainty Quantification">
-            <span class="component-number">3</span>
-            <h4>Uncertainty Quantification</h4>
-            <p>AI quantifies <strong>uncertainty</strong> to inform how much confidence engineers should have in each prediction.</p>
-            <div class="hover-logo hover-logo-full">
-              <img src="images/3 UQ.png" alt="Uncertainty quantification illustration">
-              <div class="hover-hint">Click for full image</div>
-            </div>
-          </div>
-          <div class="component-card ftco-animate hoverable" data-image="images/4 GD.png" data-title="Generative Design">
-            <span class="component-number">4</span>
-            <h4>Generative Design</h4>
-            <p>AI <strong>suggests numerous novel design candidates</strong>, enabling efficient discovery of high-performing designs.</p>
-            <div class="hover-logo hover-logo-wide hover-logo-full">
-              <img src="images/4 GD.png" alt="Generative design illustration">
-              <div class="hover-hint">Click for full image</div>
-            </div>
-          </div>
-        </div>
-        <div class="research-visual ftco-animate" style="margin-top: 2.5rem;">
-          <img src="images/Research Overview_v2.png" alt="Research Overview">
-        </div>
-      </div>
-
-<!--      <div class="specialization">-->
-<!--        <h3>Specialization for Aerodynamic Simulation &amp; Design</h3>-->
-<!--        <p><strong>Our end-to-end framework integrates the four components above across the entire aerodynamic workflow—from data collection and AI modeling to real-time prediction and design recommendation.</strong></p>-->
-<!--        <div class="workflow-grid">-->
-<!--          <div class="workflow-card ftco-animate">-->
-<!--            <h5>1. Flow Simulations</h5>-->
-<!--            <p>Flexible meshes and multi-fidelity data conversion keep CFD assets reusable for AI pipelines.</p>-->
-<!--          </div>-->
-<!--          <div class="workflow-card ftco-animate">-->
-<!--            <h5>2. AI Modeling</h5>-->
-<!--            <p>Physics-aware operators blend analytical priors with data-driven representations for compact training.</p>-->
-<!--          </div>-->
-<!--          <div class="workflow-card ftco-animate">-->
-<!--            <h5>3. Real-time Prediction</h5>-->
-<!--            <p>Robust time-integration and graph-based solvers deliver trustworthy spatio-temporal forecasts.</p>-->
-<!--          </div>-->
-<!--          <div class="workflow-card ftco-animate">-->
-<!--            <h5>4. Aerodynamic Design</h5>-->
-<!--            <p>Uncertainty-aware design exploration supports optimization and recommendation loops.</p>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--      </div>-->
-
-<!--
-      <div class="key-components ftco-animate" style="margin-top: 3rem;">
-        <div class="section-title-block section-title-block--midnight ftco-animate">
-          <span class="section-title-main">Application</span>
-        </div>
-        <div class="research-visual ftco-animate">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-            <div style="display: flex; flex-direction: column;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%EC%A7%84%EC%88%98_GUI%20%EC%8B%9C%EC%97%B0%20%EC%98%81%EC%83%81.gif" alt="Aircraft Conceptual Design using AI Agents" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ Aircraft Conceptual Design using AI Agents</p>
-            </div>
-            <div style="display: flex; flex-direction: column;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%ED%99%94%EC%84%B1%ED%97%AC%EA%B8%B0.gif" alt="Mars Helicopter Aerodynamic Design" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ Mars Helicopter Aerodynamic Design</p>
-            </div>
-            <div style="display: flex; flex-direction: column;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%EC%83%81%ED%98%81_%EC%B0%A8%EB%9F%89%20%EC%B6%A9%EB%8F%8C.gif" alt="Vehicle Collision Simulation" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ Vehicle Collision Simulation</p>
-            </div>
-            <div style="display: flex; flex-direction: column;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%EC%A7%80%EC%9A%A9_%EB%94%94%EC%8A%A4%ED%94%8C%EB%A0%88%EC%9D%B4%20%EC%B6%A9%EB%8F%8C.gif" alt="OLED Panel Collision Simulation" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ OLED Panel Collision Simulation</p>
-            </div>
-            <div style="display: flex; flex-direction: column;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%EC%A7%84%EC%84%B1_Ansys%20%EC%9E%90%EB%8F%99%ED%99%94.gif" alt="Automated Motor Electromagnetic Analysis Simulation" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ Automated Motor Electromagnetic Analysis Simulation</p>
-            </div>
-            <div style="display: flex; flex-direction: column;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%EC%88%98%EB%AF%BC_%EB%A1%9C%EB%B4%87%ED%8C%94.gif" alt="Robot Design" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ Robot Design</p>
-            </div>
-            <div style="display: flex; flex-direction: column; grid-column: 1 / -1; max-width: calc(50% - 0.75rem); margin: 0 auto;">
-              <div style="height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: transparent;">
-                <img src="images/%EC%83%81%ED%98%84_ABUPT.png" alt="Vehicle Aerodynamic Design" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;" />
-              </div>
-              <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #333; margin-top: 0.75rem; margin-bottom: 0;">▲ Vehicle Aerodynamic Design</p>
-            </div>
-          </div>
-        </div>
-      </div>
--->
     </div>
-  </section>
+
+    <div class="container research-areas">
+      <section class="area" id="creative-design" aria-labelledby="creative-design-title">
+        <h2 id="creative-design-title"><span>Creative Design</span> <small>Using AI</small></h2>
+        <div class="media-column">
+          <video width="864" height="486" muted loop playsinline controls preload="none"
+                 src="images/research/creative-design.mp4" poster="images/research/creative-design.webp"
+                 aria-label="Creative design generation and repair"></video>
+        </div>
+        <div class="explain">
+          <h3>How far can we move beyond familiar designs?</h3>
+          <p>Starting from familiar shapes can limit what engineers imagine. We use generative AI to explore novel, creative, and even seemingly crazy designs that engineers might never sketch on their own.</p>
+          <div class="actions">
+            <a href="https://broha-source.github.io/Orbit-data-center/?v=lab-mark-1" target="_blank" rel="noopener" title="Generative design for a space data center">
+              <strong>Demo</strong><span>Space Data Center</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="area" id="physical-simulation" aria-labelledby="physical-simulation-title">
+        <h2 id="physical-simulation-title"><span>Physical Simulation</span> <small>Using AI</small></h2>
+        <div class="media-column">
+          <video width="960" height="468" muted loop playsinline controls preload="none"
+                 src="images/research/physical-simulation.mp4" poster="images/research/physical-simulation.webp"
+                 aria-label="Vehicle surface pressure: CFD reference and AI prediction"></video>
+        </div>
+        <div class="explain">
+          <h3>How can we test thousands of designs without running thousands of simulations?</h3>
+          <p>Generating new shapes is only the first step. Running a detailed simulation for each one can be prohibitively expensive. We train AI models on simulation results to predict performance quickly, reserving detailed simulations for the most promising designs.</p>
+          <div class="actions">
+            <a href="https://kim-sanghyuk.github.io/vehicle-collision-demo/project#demo" target="_blank" rel="noopener" title="Vehicle collision dynamics">
+              <strong>Demo</strong><span>Vehicle Collision</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+            <a href="https://csmd2025.github.io/smr-svmoe-page/#viewer" target="_blank" rel="noopener" title="Large-scale physics prediction">
+              <strong>Demo</strong><span>Large-Scale Physics</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+            <a href="https://idealabhyu.github.io/wing_aero_foundation/" target="_blank" rel="noopener" title="3D wing aerodynamic foundation model">
+              <strong>Demo</strong><span>Wing Airflow</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="area" id="design-execution" aria-labelledby="design-execution-title">
+        <h2 id="design-execution-title"><span>Design Execution</span> <small>Using AI Agents</small></h2>
+        <div class="media-column">
+          <video width="1120" height="504" muted loop playsinline controls preload="none"
+                 src="images/research/text-to-cad.mp4" poster="images/research/text-to-cad.webp"
+                 aria-label="Generating aircraft CAD models from text instructions"></video>
+        </div>
+        <div class="explain">
+          <h3>What still slows down design optimization?</h3>
+          <p>Generating shapes and predicting their performance lets us optimize a design. But engineers still have to update CAD models and rebuild simulation meshes as the geometry changes. We develop AI agents to automate both steps in the optimization loop.</p>
+          <div class="actions">
+            <a href="https://hanjinseong.github.io/ipmsm-design/" target="_blank" rel="noopener" title="Agent-based motor design">
+              <strong>Demo</strong><span>Motor Design</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+            <a href="https://junseokchoi-hyu.github.io/demo/" target="_blank" rel="noopener" title="Agent-based aircraft CAD modeling">
+              <strong>Demo</strong><span>Aircraft CAD</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+            <a href="https://seunghanjung.github.io/amr-remeshing-agent-demo/" target="_blank" rel="noopener" title="Agent-based CFD remeshing">
+              <strong>Demo</strong><span>CFD Remeshing</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="area" id="smart-manufacturing" aria-labelledby="smart-manufacturing-title">
+        <h2 id="smart-manufacturing-title"><span>Smart Manufacturing</span> <small>Using AI</small></h2>
+        <div class="media-column">
+          <video class="portrait" width="400" height="1006" muted loop playsinline controls preload="none"
+                 src="images/research/bottle-flow-matching.mp4" poster="images/research/manufacturing.gif"
+                 aria-label="Bottle profile changing through ten flow matching steps"></video>
+        </div>
+        <div class="explain">
+          <h3>How can AI learn what experienced engineers know but rarely write down?</h3>
+          <p>An optimized design still has to be made. On the shop floor, experienced engineers know when to adjust a process and why, even when the manual offers no guidance. We develop methods to capture this tacit knowledge so AI can learn from it.</p>
+        </div>
+      </section>
+
+      <section class="area" id="domain-llm" aria-labelledby="domain-llm-title">
+        <h2 id="domain-llm-title"><span>Domain-Specific LLM</span></h2>
+        <div class="media-column">
+          <video class="portrait" width="970" height="1010" muted loop playsinline controls preload="none"
+                 src="images/research/drone-design-retrieval.mp4" poster="images/research/domain-llm-graphrag.gif"
+                 aria-label="Vector RAG retrieving information from six drone design documents"></video>
+        </div>
+        <div class="explain">
+          <h3>How do we turn engineers’ tacit knowledge into training data for LLMs?</h3>
+          <p>When manufacturing engineers adjust a process, they often rely on cues that manuals leave out. We capture what they noticed, what they changed, and why in a structured format. We use these examples to train and fine-tune domain-specific large language models.</p>
+          <div class="actions">
+            <a href="https://tlsrkswl.github.io/Dong-u-Shin-IDEALAB/demos/rag-comparison/index.html?v=20261106-inline-logo" target="_blank" rel="noopener" title="Knowledge graph for drone design">
+              <strong>Demo</strong><span>Knowledge Graph</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="area" id="physical-ai" aria-labelledby="physical-ai-title">
+        <h2 id="physical-ai-title"><span>Physical AI</span></h2>
+        <div class="media-column">
+          <video width="832" height="468" muted loop playsinline controls preload="none"
+                 src="images/research/physical-ai.mp4" poster="images/research/physical-ai.webp"
+                 aria-label="Simulated wildfire drone flights using reinforcement learning and adaptive MPC"></video>
+        </div>
+        <div class="explain">
+          <h3>How can AI help machines sense, decide, and act in the physical world?</h3>
+          <p>Once a machine is manufactured, we study how it can use AI to interpret sensor data and decide what to do next. In our simulations, for example, a firefighting drone adjusts its flight path in response to rising air in a wildfire plume.</p>
+          <div class="actions">
+            <a href="mydemo/wildfire-drone/index.html" target="_blank" rel="noopener" title="AI flight control for wildfire drones">
+              <strong>Demo</strong><span>Wildfire Drones</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow-icon"></use></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
   <footer class="ftco-footer ftco-section" style="padding: 2rem 0;">
     <div class="container">
@@ -1038,6 +446,42 @@
 
   <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" /><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00" /></svg></div>
 
+  <script>
+    // Leave preload="none" and native controls in charge until the clip is in view.
+    (() => {
+      if (!('IntersectionObserver' in window)) return;
+      const videos = document.querySelectorAll('.media-column video');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const visible = new Set();
+      const userPaused = new Set();
+
+      function update(video) {
+        if (document.hidden || !visible.has(video)) {
+          video.pause();
+        } else if (!userPaused.has(video) && !reducedMotion.matches && !navigator.connection?.saveData) {
+          video.play().catch(() => {}); // Native play remains available if autoplay is blocked.
+        }
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const video = entry.target;
+          if (entry.intersectionRatio >= 0.45) visible.add(video);
+          else visible.delete(video);
+          update(video);
+        }
+      }, { threshold: 0.45 });
+
+      for (const video of videos) {
+        video.addEventListener('pause', () => {
+          if (!document.hidden && visible.has(video)) userPaused.add(video);
+        });
+        video.addEventListener('play', () => userPaused.delete(video));
+        observer.observe(video);
+      }
+      document.addEventListener('visibilitychange', () => videos.forEach(update));
+    })();
+  </script>
   <script src="js/jquery.min.js"></script>
   <script src="js/jquery-migrate-3.0.1.min.js"></script>
   <script src="js/popper.min.js"></script>
@@ -1052,74 +496,5 @@
   <script src="js/scrollax.min.js"></script>
   <script src="js/navbar.js?v=20261123-news"></script>
   <script src="js/main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('.key-components.crimson-theme .component-card.hoverable').forEach(function (card) {
-        var image = card.getAttribute('data-image');
-        if (!image) return;
-        var title = card.getAttribute('data-title') || '';
-        card.addEventListener('click', function () {
-          var url = new URL('view-image.html', window.location.href);
-          url.searchParams.set('img', image);
-          if (title) {
-            url.searchParams.set('title', title);
-          }
-          window.open(url.toString(), '_blank', 'noopener');
-        });
-      });
-
-      var componentCards = document.querySelectorAll('.component-card.hoverable');
-      if (!componentCards.length) {
-        return;
-      }
-
-      var revealDuration = 2100;
-      var revealTimers = new WeakMap();
-
-      var triggerInitialHover = function (card) {
-        if (!card) {
-          return;
-        }
-        if (revealTimers.has(card)) {
-          clearTimeout(revealTimers.get(card));
-        }
-        card.dataset.revealActive = 'true';
-        card.classList.add('initial-reveal');
-        var timeoutId = window.setTimeout(function () {
-          card.classList.remove('initial-reveal');
-          revealTimers.delete(card);
-        }, revealDuration);
-        revealTimers.set(card, timeoutId);
-      };
-
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            var card = entry.target;
-            if (entry.isIntersecting) {
-              if (card.dataset.revealActive === 'true') {
-                return;
-              }
-              triggerInitialHover(card);
-            } else {
-              card.dataset.revealActive = 'false';
-            }
-          });
-        }, { threshold: 0.6 });
-
-        componentCards.forEach(function (card) {
-          card.dataset.revealActive = 'false';
-          observer.observe(card);
-        });
-      } else {
-        componentCards.forEach(function (card, index) {
-          setTimeout(function () {
-            triggerInitialHover(card);
-          }, 200 * index);
-        });
-      }
-    });
-  </script>
 </body>
-
 </html>
