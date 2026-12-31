@@ -163,6 +163,23 @@
       background: white;
     }
     .media-column video:focus-visible { outline: 3px solid var(--topic); }
+    @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .media-column { --zoom: 1.09; --pivot: 38%; }
+      .media-column video:not(:fullscreen) {
+        transform-origin: var(--pivot) center;
+        transition: transform .3s ease-out, box-shadow .3s ease-out;
+      }
+      .media-column video:not(:fullscreen):is(:hover, :focus-visible) {
+        transform: scale(var(--zoom));
+        box-shadow: 0 12px 30px rgb(16 35 56 / 18%);
+      }
+      @media (min-width: 1200px) {
+        .media-column { --zoom: 1.12; --pivot: 33%; }
+      }
+      @media (min-width: 1440px) {
+        .media-column { --zoom: 1.2; --pivot: 65%; }
+      }
+    }
     .media-column video.portrait {
       height: clamp(336px, 36vw, 456px);
       object-fit: contain;
@@ -382,7 +399,7 @@
                  aria-label="Bottle profile changing through ten flow matching steps"></video>
         </div>
         <div class="explain">
-          <h3>How can AI learn what experienced engineers know but rarely write down?</h3>
+          <h3>How can AI learn what experienced engineers know<br>but rarely write down?</h3>
           <p>An optimized design still has to be made. On the shop floor, experienced engineers know when to adjust a process and why, even when the manual offers no guidance. We develop methods to capture this tacit knowledge so AI can learn from it.</p>
         </div>
       </section>
@@ -395,7 +412,7 @@
                  aria-label="Vector RAG retrieving information from six drone design documents"></video>
         </div>
         <div class="explain">
-          <h3>How do we turn engineers’ tacit knowledge into training data for LLMs?</h3>
+          <h3>How do we turn engineers’ tacit knowledge<br>into training data for LLMs?</h3>
           <p>When manufacturing engineers adjust a process, they often rely on cues that manuals leave out. We capture what they noticed, what they changed, and why in a structured format. We use these examples to train and fine-tune domain-specific large language models.</p>
           <div class="actions">
             <a href="https://tlsrkswl.github.io/Dong-u-Shin-IDEALAB/demos/rag-comparison/index.html?v=20261106-inline-logo" target="_blank" rel="noopener" title="Knowledge graph for drone design">
@@ -413,7 +430,7 @@
                  aria-label="Simulated wildfire drone flights using reinforcement learning and adaptive MPC"></video>
         </div>
         <div class="explain">
-          <h3>How can AI help machines sense, decide, and act in the physical world?</h3>
+          <h3>How can AI help machines<br>sense, decide, and act in the physical world?</h3>
           <p>Once a machine is manufactured, we study how it can use AI to interpret sensor data and decide what to do next. In our simulations, for example, a firefighting drone adjusts its flight path in response to rising air in a wildfire plume.</p>
           <div class="actions">
             <a href="mydemo/wildfire-drone/index.html" target="_blank" rel="noopener" title="AI flight control for wildfire drones">
