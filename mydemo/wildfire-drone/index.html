@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IDEA LAB | AI Wildfire Drone</title>
-  <meta name="description" content="산불 진압을 위한 AI 드론의 두 가지 시뮬레이션 데모: 연기 기둥 사이의 통과 비행과 열화상 기반 화선 감시 비행을 소개합니다.">
+  <meta name="description" content="연기 기둥 통과, 물 투하 후 귀환, 열화상 기반 화선 감시까지 소방 드론의 세 가지 비행 임무를 시뮬레이션으로 비교합니다.">
   <link rel="icon" href="../../images/HYU_logo_singlecolor_png.png">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/icomoon.css">
   <link rel="stylesheet" href="demo.css">
-  <link rel="stylesheet" href="tracking.css">
+  <link rel="stylesheet" href="tracking.css?v=roundtrip">
   <script src="../../js/analytics.js" defer></script>
 </head>
 <body>
@@ -18,8 +18,12 @@
     <header class="demo-intro">
       <div class="eyebrow">IDEA LAB / AI FLIGHT CONTROL <span>Simulation demo</span></div>
       <h1>산불 진압을 위한 소방 드론의 AI 비행 제어</h1>
-      <p class="intro-copy">물을 실은 드론의 통과 비행부터, 번지는 불길을 따라가는 감시 비행까지.<br class="desktop-break"> 산불의 열기와 상승기류 속에서 AI가 드론의 인식과 비행을 돕는 두 가지 시뮬레이션을 소개합니다.</p>
-      <div class="demo-jump-links" aria-label="데모 바로가기"><a href="#plume-crossing">연기 기둥 통과 비행</a><a href="#front-tracking">불길 가장자리 감시 비행</a></div>
+      <p class="intro-copy">물을 실은 드론은 연기 기둥 사이를 어떻게 지나고, 물을 뿌린 뒤 얼마나 빨리 돌아올 수 있을까요?<br class="desktop-break"> 번지는 불길을 열화상으로 추적하는 감시 비행까지, 세 가지 시뮬레이션으로 살펴보세요.</p>
+      <div class="demo-jump-links" role="navigation" aria-label="데모 바로가기">
+        <a href="#plume-crossing">연기 기둥 통과 비행</a>
+        <a href="#round-trip">물 투하 후 귀환 임무</a>
+        <a href="#front-tracking">불길 가장자리 감시 비행</a>
+      </div>
     </header>
 
     <section class="video-section" id="plume-crossing" aria-labelledby="crossing-heading">
@@ -29,7 +33,7 @@
         <div class="proposed"><span class="method-kicker">RIGHT · 제안 방법</span><strong>Reinforcement Learning AI</strong><span>가상 산불에서 비행을 익힌 강화학습 제어</span></div>
       </div>
       <div class="video-shell">
-        <video id="flight-video" data-demo-video controls autoplay muted loop playsinline preload="metadata" poster="assets/overview.jpg" aria-label="왼쪽 Adaptive MPC와 오른쪽 제안 강화학습 AI의 산불 통과 비행 비교" aria-describedby="video-caption">
+        <video id="flight-video" data-demo-video controls muted loop playsinline preload="none" poster="assets/overview.jpg" aria-label="왼쪽 Adaptive MPC와 오른쪽 제안 강화학습 AI의 산불 통과 비행 비교" aria-describedby="video-caption">
           <source src="assets/c3_wildfire_side_by_side.mp4" type="video/mp4">
           브라우저가 영상 재생을 지원하지 않습니다. <a href="assets/c3_wildfire_side_by_side.mp4">MP4 영상 열기</a>
         </video>
@@ -66,10 +70,60 @@
       <p class="result-note">평균 임무 시간은 실패 시 90초의 페널티를 포함하며, AI는 독립 학습 3회의 평균입니다. 영상 속 시간 단축은 약 19%로, 128개 코스 평균인 24.5%와 구분됩니다.</p>
     </section>
 
+    <section class="tracking-demo" id="round-trip" aria-labelledby="roundtrip-heading">
+      <div class="demo-section-heading">
+        <span class="eyebrow">ROUND TRIP WITH A PAYLOAD RELEASE</span>
+        <h2 id="roundtrip-heading">물을 뿌리고 출발점으로 돌아오는 소방 드론</h2>
+        <p>앞선 편도 비행에 물 투하와 귀환을 더했습니다. 두 드론은 같은 산불과 바람 조건에서 통로 6개를 지난 뒤, 물을 뿌리고 같은 통로를 역순으로 통과해 출발점으로 돌아옵니다.</p>
+      </div>
+      <div class="comparison-labels">
+        <div class="baseline"><span class="method-kicker">파란색 · 기존 방법</span><strong>Adaptive MPC</strong><span>왕복 임무에 맞게 다시 조정한 예측 제어</span></div>
+        <div class="proposed"><span class="method-kicker">주황색 · 제안 방법</span><strong>Reinforcement Learning AI</strong><span>가상 산불에서 왕복 비행을 새로 익힌 강화학습 제어</span></div>
+      </div>
+      <div class="video-shell tracking-video">
+        <video id="roundtrip-video" data-demo-video controls muted loop playsinline preload="none" poster="assets/roundtrip_poster.jpg" aria-label="주황색 강화학습 AI와 파란색 Adaptive MPC 드론의 물 투하 및 귀환 비행 비교" aria-describedby="roundtrip-caption">
+          <source src="assets/roundtrip_payload_release.mp4" type="video/mp4">
+          브라우저가 영상 재생을 지원하지 않습니다. <a href="assets/roundtrip_payload_release.mp4">MP4 영상 열기</a>
+        </video>
+      </div>
+      <div class="video-tools"><p>소리 없는 시뮬레이션 영상 · 36초 · 반복 재생</p><button data-replay="roundtrip-video" type="button">처음부터 다시 보기</button></div>
+      <p id="roundtrip-caption" class="video-caption">이번에는 두 드론이 한 화면에서 함께 비행합니다. 주황색 AI 드론은 <strong>46.6초</strong>, 파란색 Adaptive MPC 드론은 <strong>54.9초</strong>에 귀환했습니다. 이 코스에서 AI가 약 8초 먼저 도착했습니다. 비행 구간은 2배속으로, 물을 뿌리는 장면은 실제 속도로 재생됩니다.</p>
+      <div class="wind-callout">
+        <strong>화면 왼쪽 위의 임무 시간(t)이 19–28초일 때, 두 드론이 어떻게 돌아서는지 보세요.</strong>
+        <p>AI 드론은 속도를 유지하며 투하 지점에 진입해 21.7초에 물을 뿌리고 곧바로 돌아섭니다. Adaptive MPC 드론은 하늘색 틀 앞에서 거의 멈춘 뒤 AI보다 6.1초 늦게 물을 뿌립니다.</p>
+      </div>
+      <div class="tracking-process">
+        <div><h3>하늘색 틀 · 물 투하 지점</h3><p>마지막 통로 너머의 하늘색 틀을 지날 때 물을 한꺼번에 뿌립니다.</p></div>
+        <div><h3>초록색 틀 · 출발점</h3><p>물을 뿌린 뒤 통로 6개를 되짚어 초록색 틀에 도착하면 임무가 끝납니다.</p></div>
+        <div><h3>이름표 · 임무 진행 상황</h3><p>각 드론의 이름표에 물 투하 여부와 전체 14개 지점 중 몇 곳을 지났는지 표시됩니다.</p></div>
+      </div>
+      <section class="results" aria-labelledby="roundtrip-results-heading">
+        <div class="results-heading">
+          <div><span class="eyebrow">BEYOND THIS VIDEO</span><h2 id="roundtrip-results-heading">128개 코스에서 비교한 왕복 임무</h2></div>
+          <p>영상 속 개발용 코스에서는 임무 시간이 약 15% 줄었습니다.<br>아래는 학습에 쓰지 않은 가상 산불 코스 128개의 평가 결과입니다.</p>
+        </div>
+        <div class="metrics">
+          <div><strong>24.9<span>%</span></strong><h3>평균 임무 시간 단축</h3><p>제안 AI 50.3초 / Adaptive MPC 67.0초</p></div>
+          <div><strong>95.8<span>%</span></strong><h3>AI의 왕복 임무 성공률</h3><p>Adaptive MPC 88.3% / AI 편도 임무 99.0%</p></div>
+          <div><strong>39.0<span>%</span></strong><h3>투하 지점에서 돌아서는 시간 단축</h3><p>제안 AI 6.2초 / Adaptive MPC 10.2초</p></div>
+        </div>
+        <div class="research-note">
+          <strong>물 투하 후 기체가 가벼워져서 더 빨라진 걸까요?</strong>
+          <p>AI 드론은 물을 뿌린 뒤에도 속도가 더 빨라지지 않았습니다. 두 방법의 차이가 가장 컸던 구간은 물을 실은 채 투하 지점에 진입해 방향을 바꾸는 구간이었습니다.</p>
+        </div>
+        <details class="result-note">
+          <summary>비교 기준과 시뮬레이션 조건</summary>
+          <p>임무 실패 시 소요 시간은 180초로 계산했습니다. AI의 결과는 독립적으로 세 번 학습한 모델의 평균입니다. Adaptive MPC는 왕복 임무에 맞게 조정한 세 가지 버전 중 시험 전에 지정한 버전을 기준으로 삼았습니다. 시험에서 가장 빨랐던 버전(61.9초)과 비교하면 AI의 평균 임무 시간은 18.7% 짧았습니다.</p>
+          <p>돌아서는 시간은 마지막 통로를 지나 물을 뿌리고 같은 통로로 돌아오기까지 걸린 시간입니다. 두 방법이 모두 성공한 코스에서만 평균을 냈습니다.</p>
+          <p>물 투하는 기체 질량이 한 번에 줄어드는 방식으로 모사했습니다. 물의 출렁임과 무게중심 이동은 반영하지 않았습니다. 물줄기와 틀은 설명용이며, 영상 속 드론은 실제 크기의 7배로 표시했습니다.</p>
+        </details>
+      </section>
+    </section>
+
     <section class="tracking-demo" id="front-tracking" aria-labelledby="tracking-heading">
       <div class="demo-section-heading"><span class="eyebrow">FIRE FRONT TRACKING</span><h2 id="tracking-heading">번지는 산불의 가장자리를 따라가며 감시하는 드론</h2><p>열화상에서 불길의 경계를 찾고, 불 지도를 갱신하며 화선 둘레를 따라 비행합니다.</p></div>
       <div class="video-shell tracking-video">
-        <video id="tracking-video" data-demo-video controls autoplay muted loop playsinline preload="metadata" poster="assets/fire_front_tracking_poster.png" aria-label="산불의 가장자리를 따라 비행하는 드론과 열화상, 비행 데이터, 불 지도를 보여주는 5개 화면" aria-describedby="tracking-caption">
+        <video id="tracking-video" data-demo-video controls muted loop playsinline preload="none" poster="assets/fire_front_tracking_poster.png" aria-label="산불의 가장자리를 따라 비행하는 드론과 열화상, 비행 데이터, 불 지도를 보여주는 5개 화면" aria-describedby="tracking-caption">
           <source src="assets/fire_front_tracking_composite.mp4" type="video/mp4">
           브라우저가 영상 재생을 지원하지 않습니다. <a href="assets/fire_front_tracking_composite.mp4">MP4 영상 열기</a>
         </video>
@@ -94,7 +148,7 @@
         <div><h3>지도로 경로 정하기</h3><p>규칙 기반 로직이 화선과 연기 정보를 보고 다음 비행 방향을 정합니다.</p></div>
         <div><h3>상승기류 속 자세 제어</h3><p>강화학습 AI가 모터를 조절해 드론의 자세와 움직임을 제어합니다.</p></div>
       </div>
-      <p class="result-note">이 영상의 110초 시뮬레이션에서는 추락 없이 비행했으며, 화면에 보이는 화선의 위치 오차는 평균 약 2.5 m였습니다. 화선의 77%를 20초 이내의 최신 정보로 유지했습니다. 이는 이 시나리오의 결과이며, 위 통과 비행 데모의 128개 코스 평가와는 별개입니다.</p>
+      <p class="result-note">이 영상의 110초 시뮬레이션에서는 추락 없이 비행했으며, 화면에 보이는 화선의 위치 오차는 평균 약 2.5 m였습니다. 화선의 77%를 20초 이내의 최신 정보로 유지했습니다. 이는 이 시나리오의 결과이며, 앞선 편도 및 왕복 비행의 128개 코스 평가와는 별개입니다.</p>
     </section>
   </main>
   <footer class="ftco-footer ftco-section" style="padding: 2rem 0;">
@@ -103,6 +157,6 @@
       <p style="text-align:center;margin:0;"><span class="footer-line-1">&copy; IDEA LAB, Hanyang University ERICA.</span><span class="footer-line-2">All rights reserved.</span><br><span class="template-credit">This template is made by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a></span></p>
     </div></div></div></div>
   </footer>
-  <script src="demo.js"></script>
+  <script src="demo.js?v=roundtrip"></script>
 </body>
 </html>
